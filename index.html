@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidyashram International School | Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #1B3A5C;
+  --navy-dark: #0F2744;
+  --navy-light: #2A5A8C;
+  --gold: #D4A843;
+  --gold-light: #F0D68A;
+  --cream: #FFFDF7;
+  --text: #2C2C2C;
+  --text-light: #6B6B6B;
+  --green: #2E7D32;
+  --red: #C62828;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; color: var(--text); background: #fff; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+/* Top Bar */
+.top-bar {
+  background: var(--navy-dark);
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  padding: 8px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.top-bar a { color: rgba(255,255,255,0.8); text-decoration: none; margin-left: 20px; transition: color 0.3s; }
+.top-bar a:hover { color: var(--gold); }
+.top-bar-left { display: flex; gap: 20px; align-items: center; }
+
+/* Header */
+.header {
+  background: var(--navy);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: white;
+}
+.logo-icon {
+  width: 56px;
+  height: 56px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; line-height: 1.1; }
+.logo-text span { display: block; font-size: 10px; font-weight: 400; color: var(--gold-light); letter-spacing: 3px; text-transform: uppercase; }
+
+/* Navigation */
+.nav { display: flex; align-items: center; gap: 4px; }
+.nav-item { position: relative; }
+.nav-item > a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border-radius: 6px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-item > a:hover, .nav-item > a.active {
+  background: rgba(255,255,255,0.1);
+  color: var(--gold-light);
+}
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--navy-dark);
+  min-width: 260px;
+  border-radius: 8px;
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  z-index: 100;
+}
+.nav-item:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown a {
+  display: block;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  padding: 10px 16px;
+  font-size: 13px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+.dropdown a:hover { background: rgba(255,255,255,0.1); color: var(--gold-light); }
+
+.btn-portal {
+  background: var(--gold);
+  color: var(--navy-dark) !important;
+  padding: 10px 22px !important;
+  border-radius: 30px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+}
+.btn-portal:hover { background: var(--gold-light) !important; }
+
+.mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+
+/* Hero Slider */
+.hero {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.hero-slide.active { opacity: 1; }
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15,39,68,0.75) 0%, rgba(15,39,68,0.3) 50%, rgba(15,39,68,0.6) 100%);
+}
+.hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 0 40px;
+  z-index: 2;
+}
+.hero-tag {
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.hero-title {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  max-width: 900px;
+}
+.hero-subtitle {
+  font-size: 18px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 36px;
+  max-width: 700px;
+  line-height: 1.6;
+}
+.btn-hero {
+  padding: 16px 40px;
+  background: var(--gold);
+  color: var(--navy-dark);
+  border: none;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.btn-hero:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212,168,67,0.4); }
+
+.hero-dots {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+.hero-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.hero-dot.active { background: var(--gold); width: 32px; border-radius: 6px; }
+
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: all 0.3s;
+}
+.hero-arrow:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-dark); }
+.hero-arrow.left { left: 20px; }
+.hero-arrow.right { right: 20px; }
+
+/* Sections */
+.section { padding: 80px 40px; }
+.section-header { text-align: center; margin-bottom: 50px; }
+.section-tag {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.section-title { font-size: 42px; color: var(--navy); margin-bottom: 14px; }
+.section-desc { font-size: 16px; color: var(--text-light); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+/* Divisions */
+.divisions { background: var(--cream); }
+.div-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.div-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: all 0.4s;
+  cursor: pointer;
+}
+.div-card:hover { transform: translateY(-8px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+.div-icon {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  position: relative;
+  overflow: hidden;
+}
+.div-icon img { width: 100%; height: 100%; object-fit: cover; }
+.div-info { padding: 24px; text-align: center; }
+.div-name { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.div-grade { font-size: 13px; color: var(--gold); font-weight: 600; margin-bottom: 10px; letter-spacing: 1px; }
+.div-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+/* Fee Structure */
+.fees { background: white; }
+.fee-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.fee-tab {
+  padding: 10px 24px;
+  border: 2px solid #E0D8CC;
+  background: transparent;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: var(--text-light);
+}
+.fee-tab.active, .fee-tab:hover { border-color: var(--navy); background: var(--navy); color: white; }
+
+.fee-table-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+.fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.fee-table thead th {
+  background: var(--navy);
+  color: white;
+  padding: 16px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: left;
+}
+.fee-table tbody td {
+  padding: 14px 20px;
+  font-size: 14px;
+  border-bottom: 1px solid #F0EBE3;
+}
+.fee-table tbody tr:nth-child(even) { background: #FAFAF5; }
+.fee-table tbody tr:hover { background: #F0F4FF; }
+.fee-amount { font-weight: 700; color: var(--navy); font-size: 15px; }
+.fee-note {
+  max-width: 1000px;
+  margin: 20px auto 0;
+  padding: 16px 20px;
+  background: #FFF8E1;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* News & Events */
+.news { background: var(--cream); }
+.news-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.news-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.news-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+.news-img { width: 100%; height: 200px; object-fit: cover; }
+.news-info { padding: 20px; }
+.news-date { font-size: 12px; color: var(--gold); font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.news-title { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 8px; line-height: 1.3; }
+.news-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+.news-link { display: inline-block; margin-top: 12px; color: var(--navy); font-size: 13px; font-weight: 600; text-decoration: none; }
+.news-link:hover { color: var(--gold); }
+
+/* Why Choose Us */
+.why-us { background: var(--navy); color: white; }
+.why-us .section-title { color: white; }
+.why-us .section-desc { color: rgba(255,255,255,0.7); }
+.why-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+.why-card {
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s;
+}
+.why-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-5px); }
+.why-icon { font-size: 48px; margin-bottom: 16px; }
+.why-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; font-family: 'Inter', sans-serif; }
+.why-desc { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+/* Stats */
+.stats {
+  background: var(--gold);
+  padding: 50px 40px;
+}
+.stats-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  text-align: center;
+}
+.stat-num { font-size: 48px; font-weight: 800; color: var(--navy-dark); font-family: 'Playfair Display', serif; }
+.stat-label { font-size: 14px; color: var(--navy); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+/* Footer */
+.footer { background: var(--navy-dark); color: white; padding: 70px 40px 30px; }
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+.footer-brand .logo { margin-bottom: 16px; }
+.footer-brand p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.7; margin-top: 12px; }
+.footer-col h4 {
+  font-size: 15px;
+  margin-bottom: 20px;
+  color: var(--gold-light);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.footer-col a {
+  display: block;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 10px;
+  transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--gold-light); }
+.footer-col p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.8; }
+.footer-social { display: flex; gap: 12px; margin-top: 16px; }
+.footer-social a {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: all 0.3s;
+}
+.footer-social a:hover { background: var(--gold); transform: translateY(-2px); }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.3s; }
+.footer-bottom-links a:hover { color: var(--gold-light); }
+
+/* Admission Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: white;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 40px;
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.modal-title { font-size: 24px; font-weight: 700; color: var(--navy); }
+.modal-close {
+  width: 36px; height: 36px; border-radius: 50%; border: none;
+  background: #f0f0f0; font-size: 18px; cursor: pointer; transition: all 0.3s;
+}
+.modal-close:hover { background: #e74c3c; color: white; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+.form-group input, .form-group select {
+  width: 100%; padding: 12px 16px; border: 2px solid #E0D8CC;
+  border-radius: 10px; font-size: 14px; font-family: 'Inter', sans-serif; transition: border 0.3s;
+}
+.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--navy); }
+.btn-submit {
+  width: 100%; padding: 14px; background: var(--navy); color: white;
+  border: none; border-radius: 12px; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: all 0.3s;
+}
+.btn-submit:hover { background: var(--navy-light); }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 30px; right: 30px;
+  background: var(--green); color: white;
+  padding: 16px 28px; border-radius: 14px;
+  font-size: 14px; font-weight: 500;
+  z-index: 3000; transform: translateY(100px); opacity: 0;
+  transition: all 0.4s; box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* Animations */
+.fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .div-grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .news-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .nav { display: none; }
+  .nav.open {
+    display: flex; flex-direction: column; position: absolute;
+    top: 80px; left: 0; right: 0; background: var(--navy-dark);
+    padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .nav.open .dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: rgba(0,0,0,0.2); }
+  .mobile-menu-btn { display: block; }
+  .hero-title { font-size: 32px; }
+  .hero { height: 500px; }
+  .section-title { font-size: 32px; }
+  .div-grid, .news-grid, .why-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .top-bar { display: none; }
+  .header-inner { padding: 0 20px; }
+  .section { padding: 50px 20px; }
+  .stat-num { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <span>📞 +91 98765 43210</span>
+    <span>✉️ info@vidyashram.edu.in</span>
+  </div>
+  <div>
+    <a href="#">Careers</a>
+    <a href="#">Alumni</a>
+    <a href="#">CBSE Affiliation</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🌳</div>
+      <div class="logo-text">VIDYASHRAM<br><span>International School</span></div>
+    </a>
+    <nav class="nav" id="nav">
+      <div class="nav-item">
+        <a href="#home" class="active">About Us</a>
+        <div class="dropdown">
+          <a href="#">Our Story</a>
+          <a href="#">Vision & Mission</a>
+          <a href="#">Principal's Message</a>
+          <a href="#">Management</a>
+          <a href="#">Infrastructure</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#divisions">Academics</a>
+        <div class="dropdown">
+          <a href="#">Primary School (Grades 1-5)</a>
+          <a href="#">Middle School (Grades 6-8)</a>
+          <a href="#">Secondary School (Grades 9-10)</a>
+          <a href="#">Senior Secondary (Grades 11-12)</a>
+          <a href="#">Curriculum</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#admissions">Admissions</a>
+        <div class="dropdown">
+          <a href="#" onclick="openAdmission(); return false;">Apply Online</a>
+          <a href="#">Admission Process</a>
+          <a href="#">Fee Structure</a>
+          <a href="#">Scholarships</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#news">Student Life</a>
+        <div class="dropdown">
+          <a href="#">Sports</a>
+          <a href="#">Clubs & Activities</a>
+          <a href="#">Cultural Events</a>
+          <a href="#">House System</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="#news">Calendar</a></div>
+      <div class="nav-item"><a href="#" class="btn-portal">Parent/Student Portal</a></div>
+    </nav>
+    <button class="mobile-menu-btn" onclick="toggleMobile()">☰</button>
+  </div>
+</header>
+
+<!-- Hero Slider -->
+<section class="hero" id="home">
+  <div class="hero-slide active">
+    <img src="https://image.qwenlm.ai/public_source/dfc34cdf-0d2b-4697-aeee-b2911f70e1f1/1df27c883-6cec-4ec4-804c-229116d8a2cf.png" alt="School">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-slide">
+    <img src="https://image.qwenlm.ai/public_source/dfc34cdf-0d2b-4697-aeee-b2911f70e1f1/18224de17-8ded-471e-874a-457a929b1e8d.png" alt="Primary">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-slide">
+    <img src="https://image.qwenlm.ai/public_source/dfc34cdf-0d2b-4697-aeee-b2911f70e1f1/109f10461-8211-40ec-947e-ee533a091540.png" alt="Science">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">Affiliated to CBSE, New Delhi</div>
+    <h1 class="hero-title">Welcome to Vidyashram International School</h1>
+    <p class="hero-subtitle">A Community of Learners, Grades 1-12. Nurturing curiosity and excellence from primary through senior secondary school.</p>
+    <a href="#divisions" class="btn-hero">Explore Our Programs</a>
+  </div>
+  <button class="hero-arrow left" onclick="changeSlide(-1)">‹</button>
+  <button class="hero-arrow right" onclick="changeSlide(1)">›</button>
+  <div class="hero-dots">
+    <button class="hero-dot active" onclick="goToSlide(0)"></button>
+    <button class="hero-dot" onclick="goToSlide(1)"></button>
+    <button class="hero-dot" onclick="goToSlide(2)"></button>
+  </div>
+</section>
+
+<!-- Divisions -->
+<section class="section divisions" id="divisions">
+  <div class="section-header fade-in">
+    <div class="section-tag">Our Programs</div>
+    <h2 class="section-title">School Divisions</h2>
+    <p class="section-desc">Comprehensive education from primary to senior secondary, following the CBSE curriculum</p>
+  </div>
+  <div class="div-grid">
+    <div class="div-card fade-in">
+      <div class="div-icon">
+        <img src="https://image.qwenlm.ai/public_source/dfc34cdf-0d2b-4697-aeee-b2911f70e1f1/18224de17-8ded-471e-874a-457a929b1e8d.png" alt="Primary">
+      </div>
+      <div class="div-info">
+        <div class="div-name">Primary School</div>
+        <div class="div-grade">Grades 1 - 5</div>
+        <div class="div-desc">Foundation for life-long learning and discovery through play-based and experiential education.</div>
+      </div>
+    </div>
+    <div class="div-card fade-in">
+      <div class="div-icon">
+        <img src="https://image.qwenlm.ai/public_source/dfc34cdf-0d2b-4697-aeee-b2911f70e1f1/109f10461-8211-40ec-947e-ee533a091540.png" alt="Middle">
+      </div>
+      <div class="div-info">
+        <div class="div-name">Middle School</div>
+        <div class="div-grade">Grades 6 - 8</div>
+        <div class="div-desc">Exploring new horizons and developing critical thinking, scientific temper and creativity.</div>
+      </div>
+    </div>
+    <div class="div-card fade-in">
+      <div class="div-icon">
+        <img src="https://image.qwenlm.ai/public_source/dfc34cdf-0d2b-4697-aeee-b2911f70e1f1/1df27c883-6cec-4ec4-804c-229116d8a2cf.png" alt="Secondary">
+      </div>
+      <div class="div-info">
+        <div class="div-name">Secondary School</div>
+        <div class="div-grade">Grades 9 - 10</div>
+        <div class="div-desc">Rigorous CBSE board preparation with focus on academics, sports and co-curricular excellence.</div>
+      </div>
+    </div>
+    <div class="div-card fade-in">
+      <div class="div-icon">
+        <img src="https://image.qwenlm.ai/public_source/dfc34cdf-0d2b-4697-aeee-b2911f70e1f1/1e6304603-7777-41da-9e70-ca5c700f98e7.png" alt="Senior Secondary">
+      </div>
+      <div class="div-info">
+        <div class="div-name">Senior Secondary</div>
+        <div class="div-grade">Grades 11 - 12</div>
+        <div class="div-desc">Preparing for college, career, and leadership with Science, Commerce & Humanities streams.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fee Structure -->
+<section class="section fees" id="admissions">
+  <div class="section-header fade-in">
+    <div class="section-tag">Fee Structure</div>
+    <h2 class="section-title">Annual Fee Details</h2>
+    <p class="section-desc">Affordable and transparent fee structure for the academic year 2025-26</p>
+  </div>
+  <div class="fee-tabs fade-in">
+    <button class="fee-tab active" onclick="showFees('primary', this)">Primary (1-5)</button>
+    <button class="fee-tab" onclick="showFees('middle', this)">Middle (6-8)</button>
+    <button class="fee-tab" onclick="showFees('secondary', this)">Secondary (9-10)</button>
+    <button class="fee-tab" onclick="showFees('senior', this)">Sr. Secondary (11-12)</button>
+  </div>
+  <div class="fee-table-wrap fade-in" id="feeTableWrap">
+    <!-- Populated by JS -->
+  </div>
+  <div class="fee-note fade-in">
+    <strong>📌 Note:</strong> Fees are payable quarterly. Transportation fee is optional and varies by distance. Scholarships available for meritorious students (up to 50% fee waiver). Sibling discount of 10% applicable. All fees are in Indian Rupees (₹).
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section why-us">
+  <div class="section-header fade-in">
+    <div class="section-tag" style="color: var(--gold-light);">Why Vidyashram</div>
+    <h2 class="section-title">Why Choose Our School</h2>
+    <p class="section-desc">Building future leaders through holistic education since 1995</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-in">
+      <div class="why-icon"></div>
+      <div class="why-title">CBSE Curriculum</div>
+      <div class="why-desc">Affiliated to CBSE with NCERT-based curriculum and modern teaching methodologies.</div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">🔬</div>
+      <div class="why-title">Smart Classrooms</div>
+      <div class="why-desc">Digital labs, smart boards, and well-equipped science & computer laboratories.</div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">🏆</div>
+      <div class="why-title">Sports Excellence</div>
+      <div class="why-desc">Olympic-size pool, cricket ground, basketball courts and professional coaching.</div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">🎭</div>
+      <div class="why-title">Holistic Growth</div>
+      <div class="why-desc">Music, dance, art, yoga, and 20+ clubs for all-round personality development.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="fade-in">
+      <div class="stat-num" data-target="2500">0</div>
+      <div class="stat-label">Students Enrolled</div>
+    </div>
+    <div class="fade-in">
+      <div class="stat-num" data-target="150">0</div>
+      <div class="stat-label">Expert Teachers</div>
+    </div>
+    <div class="fade-in">
+      <div class="stat-num" data-target="29">0</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="fade-in">
+      <div class="stat-num" data-target="98">0</div>
+      <div class="stat-label">% Board Results</div>
+    </div>
+  </div>
+</section>
+
+<!-- News & Events -->
+<section class="section news" id="news">
+  <div class="section-header fade-in">
+    <div class="section-tag">Stay Updated</div>
+    <h2 class="section-title">Latest News & Events</h2>
+    <p class="section-desc">Keep up with the latest happenings at Vidyashram International School</p>
+  </div>
+  <div class="news-grid">
+    <div class="news-card fade-in">
+      <img src="https://image.qwenlm.ai/public_source/dfc34cdf-0d2b-4697-aeee-b2911f70e1f1/17c342482-1487-496e-b876-5fbfa56a7d18.png" class="news-img" alt="Annual Day">
+      <div class="news-info">
+        <div class="news-date"> January 15, 2025</div>
+        <div class="news-title">Annual Day Celebration 2025</div>
+        <div class="news-desc">A grand celebration showcasing student talent in dance, music, drama and cultural performances.</div>
+        <a href="#" class="news-link">Read More →</a>
+      </div>
+    </div>
+    <div class="news-card fade-in">
+      <img src="https://image.qwenlm.ai/public_source/dfc34cdf-0d2b-4697-aeee-b2911f70e1f1/139f2e4a4-225f-4841-9b51-2f13d28e6f4c.png" class="news-img" alt="Science Fair">
+      <div class="news-info">
+        <div class="news-date"> February 8, 2025</div>
+        <div class="news-title">Inter-School Science Fair Winners</div>
+        <div class="news-desc">Our students won 1st prize at the National Science Fair with innovative renewable energy projects.</div>
+        <a href="#" class="news-link">Read More →</a>
+      </div>
+    </div>
+    <div class="news-card fade-in">
+      <img src="https://image.qwenlm.ai/public_source/dfc34cdf-0d2b-4697-aeee-b2911f70e1f1/157afa3e2-814e-4e5b-9652-735c1b080dcd.png" class="news-img" alt="Sports">
+      <div class="news-info">
+        <div class="news-date">📅 March 1, 2025</div>
+        <div class="news-title">Annual Sports Day 2025</div>
+        <div class="news-desc">Inter-house sports competition featuring cricket, athletics, basketball and swimming events.</div>
+        <a href="#" class="news-link">Read More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">🌳</div>
+        <div class="logo-text">VIDYASHRAM<br><span>International School</span></div>
+      </a>
+      <p>Affiliated to CBSE, New Delhi. Nurturing young minds since 1995 with a commitment to academic excellence and holistic development.</p>
+      <div class="footer-social">
+        <a href="#">📘</a>
+        <a href="#">📷</a>
+        <a href="#">🐦</a>
+        <a href="#">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#home">About Us</a>
+      <a href="#divisions">Academics</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#news">Student Life</a>
+      <a href="#">Calendar</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p>📍 123, Education Lane,<br>Sector 15, Noida,<br>Uttar Pradesh - 201301</p>
+      <p style="margin-top:12px"> +91 98765 43210</p>
+      <p>️ info@vidyashram.edu.in</p>
+    </div>
+    <div class="footer-col">
+      <h4>Office Hours</h4>
+      <p>Monday - Saturday<br>8:00 AM - 4:00 PM</p>
+      <p style="margin-top:12px">Admission Office:<br>9:00 AM - 5:00 PM</p>
+      <p style="margin-top:12px">Summer Break:<br>Closed (June-July)</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Vidyashram International School. All rights reserved. | CBSE Affiliation No. 2730XXX</span>
+    <div class="footer-bottom-links">
+      <a href="#">Contact Us</a>
+      <a href="#">Employment</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Admission Modal -->
+<div class="modal-overlay" id="admissionModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📝 Admission Enquiry</div>
+      <button class="modal-close" onclick="closeAdmission()">✕</button>
+    </div>
+    <div class="form-group">
+      <label>Student's Full Name *</label>
+      <input type="text" id="studentName" placeholder="Enter student's name">
+    </div>
+    <div class="form-group">
+      <label>Grade Applying For *</label>
+      <select id="gradeApply">
+        <option value="">Select Grade</option>
+        <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+        <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+        <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+        <option>Grade 10</option><option>Grade 11 - Science</option>
+        <option>Grade 11 - Commerce</option><option>Grade 11 - Humanities</option>
+        <option>Grade 12 - Science</option><option>Grade 12 - Commerce</option>
+        <option>Grade 12 - Humanities</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Parent's Name *</label>
+      <input type="text" id="parentName" placeholder="Enter parent's name">
+    </div>
+    <div class="form-group">
+      <label>Email Address *</label>
+      <input type="email" id="parentEmail" placeholder="Enter email">
+    </div>
+    <div class="form-group">
+      <label>Phone Number *</label>
+      <input type="tel" id="parentPhone" placeholder="+91 XXXXX XXXXX">
+    </div>
+    <div class="form-group">
+      <label>Previous School</label>
+      <input type="text" id="prevSchool" placeholder="Enter previous school name">
+    </div>
+    <button class="btn-submit" onclick="submitAdmission()">Submit Enquiry</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// Fee Data - Updated with lower fees, max ₹12,000 for 12th
+const feeData = {
+  primary: [
+    { grade: 'Grade 1', tuition: '₹2,000', activity: '₹500', transport: '₹800', total: '₹3,300' },
+    { grade: 'Grade 2', tuition: '₹2,000', activity: '₹500', transport: '₹800', total: '₹3,300' },
+    { grade: 'Grade 3', tuition: '₹2,200', activity: '₹600', transport: '₹800', total: '₹3,600' },
+    { grade: 'Grade 4', tuition: '₹2,200', activity: '₹600', transport: '₹800', total: '3,600' },
+    { grade: 'Grade 5', tuition: '₹2,500', activity: '₹700', transport: '₹800', total: '₹4,000' },
+  ],
+  middle: [
+    { grade: 'Grade 6', tuition: '₹3,000', activity: '₹800', transport: '₹1,000', total: '₹4,800' },
+    { grade: 'Grade 7', tuition: '₹3,200', activity: '₹800', transport: '1,000', total: '₹5,000' },
+    { grade: 'Grade 8', tuition: '₹3,500', activity: '₹900', transport: '₹1,000', total: '₹5,400' },
+  ],
+  secondary: [
+    { grade: 'Grade 9', tuition: '₹4,000', activity: '₹1,000', transport: '₹1,200', total: '₹6,200' },
+    { grade: 'Grade 10', tuition: '₹4,500', activity: '₹1,200', transport: '₹1,200', total: '₹6,900' },
+  ],
+  senior: [
+    { grade: 'Grade 11 - Science', tuition: '₹5,500', activity: '₹1,500', transport: '₹1,500', total: '8,500' },
+    { grade: 'Grade 11 - Commerce', tuition: '₹5,000', activity: '1,300', transport: '₹1,500', total: '₹7,800' },
+    { grade: 'Grade 11 - Humanities', tuition: '₹4,500', activity: '₹1,200', transport: '₹1,500', total: '₹7,200' },
+    { grade: 'Grade 12 - Science', tuition: '₹7,000', activity: '₹2,000', transport: '₹1,500', total: '₹10,500' },
+    { grade: 'Grade 12 - Commerce', tuition: '₹6,500', activity: '₹1,800', transport: '₹1,500', total: '₹9,800' },
+    { grade: 'Grade 12 - Humanities', tuition: '₹6,000', activity: '₹1,600', transport: '₹1,500', total: '₹9,100' },
+  ]
+};
+
+function showFees(category, btn) {
+  document.querySelectorAll('.fee-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const data = feeData[category];
+  const wrap = document.getElementById('feeTableWrap');
+  wrap.innerHTML = `
+    <table class="fee-table">
+      <thead>
+        <tr>
+          <th>Grade</th>
+          <th>Tuition Fee</th>
+          <th>Activity Fee</th>
+          <th>Transport Fee*</th>
+          <th>Total (Annual)</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${data.map(r => `
+          <tr>
+            <td><strong>${r.grade}</strong></td>
+            <td class="fee-amount">${r.tuition}</td>
+            <td class="fee-amount">${r.activity}</td>
+            <td class="fee-amount">${r.transport}</td>
+            <td class="fee-amount" style="color: var(--green); font-size: 16px;">${r.total}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// Hero Slider
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+function changeSlide(dir) {
+  let next = (currentSlide + dir + slides.length) % slides.length;
+  goToSlide(next);
+}
+
+setInterval(() => changeSlide(1), 5000);
+
+// Admission Modal
+function openAdmission() {
+  document.getElementById('admissionModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeAdmission() {
+  document.getElementById('admissionModal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+function submitAdmission() {
+  const name = document.getElementById('studentName').value;
+  const grade = document.getElementById('gradeApply').value;
+  const parent = document.getElementById('parentName').value;
+  const email = document.getElementById('parentEmail').value;
+  const phone = document.getElementById('parentPhone').value;
+  if (!name || !grade || !parent || !email || !phone) {
+    showToast('Please fill all required fields');
+    return;
+  }
+  showToast('Admission enquiry submitted successfully! We will contact you soon.');
+  closeAdmission();
+  document.getElementById('studentName').value = '';
+  document.getElementById('gradeApply').value = '';
+  document.getElementById('parentName').value = '';
+  document.getElementById('parentEmail').value = '';
+  document.getElementById('parentPhone').value = '';
+  document.getElementById('prevSchool').value = '';
+}
+
+// Mobile Menu
+function toggleMobile() {
+  document.getElementById('nav').classList.toggle('open');
+}
+
+// Toast
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast show';
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// Scroll animations
+window.addEventListener('scroll', () => {
+  document.querySelectorAll('.fade-in').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 80) el.classList.add('visible');
+  });
+  // Counter animation
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && !el.dataset.counted) {
+      el.dataset.counted = 'true';
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const increment = target / 60;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current) + (target === 98 ? '%' : '+');
+      }, 25);
+    }
+  });
+});
+
+// Close modal on overlay click
+document.getElementById('admissionModal').addEventListener('click', (e) => {
+  if (e.target.id === 'admissionModal') closeAdmission();
+});
+
+// Init
+showFees('primary', document.querySelector('.fee-tab'));
+window.dispatchEvent(new Event('scroll'));
+</script>
+</body>
+</html>
